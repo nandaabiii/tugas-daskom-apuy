@@ -18,24 +18,24 @@ ctk.set_appearance_mode("light")
 ctk.set_default_color_theme("blue")
 
 C = {
-    "biru":        "#1D4ED8",
-    "biru_gelap":  "#1E3A8A",
-    "biru_muda":   "#EFF6FF",
-    "biru_aksen":  "#3B82F6",
+    "pink":        "#F4BFD4",
+    "pink_gelap":  "#D49FB4",
+    "pink_muda":   "#FFF0F5",
+    "pink_aksen":  "#E8A3BF",
     "putih":       "#FFFFFF",
-    "abu_bg":      "#F8FAFC",
-    "abu_card":    "#F1F5F9",
-    "abu_border":  "#E2E8F0",
-    "teks":        "#0F172A",
-    "teks_sub":    "#64748B",
-    "hijau":       "#16A34A",
-    "hijau_muda":  "#DCFCE7",
-    "merah":       "#DC2626",
-    "merah_muda":  "#FEE2E2",
-    "kuning":      "#D97706",
-    "kuning_muda": "#FEF3C7",
-    "ungu":        "#7C3AED",
-    "ungu_muda":   "#F5F3FF",
+    "abu_bg":      "#FFF5F8",
+    "abu_card":    "#FFE8EF",
+    "abu_border":  "#FAD1E0",
+    "teks":        "#4A2C3A",
+    "teks_sub":    "#8B6B7A",
+    "hijau":       "#D48FA3",
+    "hijau_muda":  "#FFE0E8",
+    "merah":       "#E88FA3",
+    "merah_muda":  "#FFD5E0",
+    "kuning":      "#E8C4A3",
+    "kuning_muda": "#FFF0E0",
+    "ungu":        "#C8A3D4",
+    "ungu_muda":   "#F5E8FF",
 }
 
 F_JUDUL   = ("Segoe UI", 22, "bold")
@@ -62,7 +62,7 @@ def _entry(parent, placeholder="", show="", width=280):
 
 
 def _btn(parent, text, command, color=None, width=160, height=38):
-    color = color or C["biru"]
+    color = color or C["pink"]
     return ctk.CTkButton(
         parent, text=text, command=command,
         width=width, height=height,
@@ -115,7 +115,7 @@ def _style_tree():
         borderwidth=0,
     )
     s.configure("App.Treeview.Heading",
-        background=C["biru"],
+        background=C["pink"],
         foreground=C["putih"],
         font=("Segoe UI", 11, "bold"),
         borderwidth=0,
@@ -123,8 +123,8 @@ def _style_tree():
         padding=(0, 10),
     )
     s.map("App.Treeview",
-        background=[("selected", C["biru_muda"])],
-        foreground=[("selected", C["biru"])]
+        background=[("selected", C["pink_muda"])],
+        foreground=[("selected", C["pink"])]
     )
 
 
@@ -164,8 +164,8 @@ class Chart:
         gap = 6
         bar_h = max(10, (chart_h - gap * (n + 1)) // n)
 
-        default_colors = [C["biru"], C["hijau"], C["kuning"], C["merah"],
-                          C["ungu"], C["biru_aksen"]] * 10
+        default_colors = [C["pink"], C["hijau"], C["kuning"], C["merah"],
+                          C["ungu"], C["pink_aksen"]] * 10
         colors = colors or default_colors
 
         # Title
@@ -180,7 +180,7 @@ class Chart:
             gx = PAD_L + int(chart_w * i / grid_steps)
             gy1, gy2 = PAD_T, PAD_T + chart_h
             canvas.create_line(gx, gy1, gx, gy2,
-                               fill="#E2E8F0", width=1, dash=(3, 3))
+                               fill="#FAD1E0", width=1, dash=(3, 3))
             val_label = int(max_val * i / grid_steps)
             canvas.create_text(gx, PAD_T + chart_h + 10,
                                text=str(val_label),
@@ -194,7 +194,7 @@ class Chart:
 
             # Background track
             canvas.create_rectangle(PAD_L, y1, PAD_L + chart_w, y2,
-                                    fill="#F1F5F9", outline="")
+                                    fill="#FFE8EF", outline="")
             # Bar
             if bar_len > 0:
                 canvas.create_rectangle(PAD_L, y1, PAD_L + bar_len, y2,
@@ -241,8 +241,8 @@ class Chart:
         gap = 8
         bar_w = max(12, (chart_w - gap * (n + 1)) // n)
 
-        default_colors = [C["biru"], C["hijau"], C["kuning"], C["merah"],
-                          C["ungu"], C["biru_aksen"]] * 10
+        default_colors = [C["pink"], C["hijau"], C["kuning"], C["merah"],
+                          C["ungu"], C["pink_aksen"]] * 10
         colors = colors or default_colors
 
         # Title
@@ -256,7 +256,7 @@ class Chart:
         for i in range(grid_steps + 1):
             gy = PAD_T + chart_h - int(chart_h * i / grid_steps)
             canvas.create_line(PAD_L, gy, PAD_L + chart_w, gy,
-                               fill="#E2E8F0", width=1, dash=(3, 3))
+                               fill="#FAD1E0", width=1, dash=(3, 3))
             val_label = int(max_val * i / grid_steps)
             canvas.create_text(PAD_L - 6, gy,
                                text=str(val_label),
@@ -310,8 +310,8 @@ class Chart:
                                fill=C["teks_sub"], font=F_KECIL)
             return
 
-        default_colors = [C["biru"], C["hijau"], C["kuning"],
-                          C["merah"], C["ungu"], C["biru_aksen"]] * 10
+        default_colors = [C["pink"], C["hijau"], C["kuning"],
+                          C["merah"], C["ungu"], C["pink_aksen"]] * 10
         colors = colors or default_colors
 
         cx = W * 0.38
@@ -386,7 +386,7 @@ class Chart:
             gy = PAD_T + chart_h - int(chart_h * i / grid_steps)
             gval = min_val + (max_val - min_val) * i / grid_steps
             canvas.create_line(PAD_L, gy, PAD_L + chart_w, gy,
-                               fill="#E2E8F0", width=1, dash=(3, 3))
+                               fill="#FAD1E0", width=1, dash=(3, 3))
             canvas.create_text(PAD_L - 6, gy,
                                text=f"{gval:.2f}",
                                font=("Segoe UI", 7), fill=C["teks_sub"],
@@ -450,7 +450,7 @@ class Sidebar(ctk.CTkFrame):
     def __init__(self, parent, on_navigate):
         super().__init__(parent,
             width=220, corner_radius=0,
-            fg_color=C["biru_gelap"],
+            fg_color=C["pink_gelap"],
         )
         self.pack_propagate(False)
         self._nav = on_navigate
@@ -470,11 +470,11 @@ class Sidebar(ctk.CTkFrame):
         ctk.CTkLabel(logo_frame,
             text="Automation Robotics Information Online Network\nPendidikan Teknik Otomasi Industri dan Robotika",
             font=("Segoe UI", 8),
-            text_color="#93C5FD",
+            text_color="#FFD5E0",
             wraplength=180,
         ).pack(anchor="w")
 
-        ctk.CTkFrame(self, height=1, fg_color="#2D4A8A").pack(fill="x", padx=16)
+        ctk.CTkFrame(self, height=1, fg_color="#C48FA3").pack(fill="x", padx=16)
 
         menu_frame = ctk.CTkFrame(self, fg_color="transparent")
         menu_frame.pack(fill="x", padx=12, pady=16)
@@ -488,8 +488,8 @@ class Sidebar(ctk.CTkFrame):
                 height=40,
                 font=("Segoe UI", 11),
                 fg_color="transparent",
-                hover_color="#2D4A8A",
-                text_color="#CBD5E1",
+                hover_color="#C48FA3",
+                text_color="#FFE8EF",
                 corner_radius=8,
                 command=lambda k=key: self._klik(k),
             )
@@ -504,18 +504,18 @@ class Sidebar(ctk.CTkFrame):
             height=40,
             font=("Segoe UI", 11),
             fg_color="transparent",
-            hover_color="#7F1D1D",
-            text_color="#FCA5A5",
+            hover_color="#A35F7A",
+            text_color="#FFD5E0",
             corner_radius=8,
             command=lambda: self._nav("logout"),
         ).pack(side="bottom", padx=12, pady=20, fill="x")
 
     def _klik(self, key: str):
         for k, b in self._btns.items():
-            b.configure(fg_color="transparent", text_color="#CBD5E1", font=("Segoe UI", 11))
+            b.configure(fg_color="transparent", text_color="#FFE8EF", font=("Segoe UI", 11))
         if key in self._btns:
             self._btns[key].configure(
-                fg_color=C["biru_aksen"],
+                fg_color=C["pink_aksen"],
                 text_color="#FFFFFF",
                 font=("Segoe UI", 11, "bold"),
             )
@@ -573,7 +573,7 @@ class HalamanDashboard(HalamanBase):
 
         self._cards = {}
         specs = [
-            ("total",       "Total Mahasiswa",  C["biru"],   "orang terdaftar"),
+            ("total",       "Total Mahasiswa",  C["pink"],   "orang terdaftar"),
             ("sudah_nilai", "Sudah Input Nilai", C["hijau"],  "mahasiswa"),
             ("rata_ipk",    "Rata-rata IPK",     C["kuning"], "dari 4.00"),
             ("belum_nilai", "Belum Input Nilai", C["merah"],  "mahasiswa"),
@@ -614,7 +614,7 @@ class HalamanDashboard(HalamanBase):
             font=("Segoe UI", 8, "bold"), text_color=C["teks_sub"]
         ).place(x=18, y=14)
         self._lbl_best = ctk.CTkLabel(info_card, text="belum ada data",
-            font=("Segoe UI", 13, "bold"), text_color=C["biru"])
+            font=("Segoe UI", 13, "bold"), text_color=C["pink"])
         self._lbl_best.place(x=18, y=34)
         self._lbl_best_ipk = ctk.CTkLabel(info_card, text="",
             font=("Segoe UI", 10), text_color=C["teks_sub"])
@@ -647,9 +647,9 @@ class HalamanDashboard(HalamanBase):
 
         self._dist_labels = {}
         predikat_specs = [
-            ("Cumlaude",        "#7C3AED"),
+            ("Cumlaude",        "#C8A3D4"),
             ("Sangat Baik",     C["hijau"]),
-            ("Baik",            C["biru"]),
+            ("Baik",            C["pink"]),
             ("Cukup",           C["kuning"]),
             ("Perlu Perbaikan", C["merah"]),
         ]
@@ -725,7 +725,7 @@ class HalamanDashboard(HalamanBase):
 
         aksi_warna = {
             "TAMBAH": C["hijau"], "HAPUS": C["merah"],
-            "NILAI":  C["biru"],  "EDIT":  C["kuning"],
+            "NILAI":  C["pink"],  "EDIT":  C["kuning"],
         }
         for w in self._riwayat_frame.winfo_children():
             w.destroy()
@@ -806,9 +806,9 @@ class HalamanMahasiswa(HalamanBase):
         self._tree.pack(side="left", fill="both", expand=True, padx=(1, 0), pady=1)
         vsb.pack(side="right", fill="y")
 
-        self._tree.tag_configure("cumlaude",  foreground="#7C3AED")
+        self._tree.tag_configure("cumlaude",  foreground="#C8A3D4")
         self._tree.tag_configure("sangat",    foreground=C["hijau"])
-        self._tree.tag_configure("baik",      foreground=C["biru"])
+        self._tree.tag_configure("baik",      foreground=C["pink"])
         self._tree.tag_configure("cukup",     foreground=C["kuning"])
         self._tree.tag_configure("perlu",     foreground=C["merah"])
 
@@ -954,14 +954,14 @@ class HalamanMahasiswa(HalamanBase):
         ctk.CTkLabel(win, text=f"NIM {mhs['nim']}", font=F_KECIL,
             text_color=C["teks_sub"]).pack(padx=24, anchor="w")
 
-        badge = ctk.CTkFrame(win, fg_color=C["biru_muda"], corner_radius=10)
+        badge = ctk.CTkFrame(win, fg_color=C["pink_muda"], corner_radius=10)
         badge.pack(fill="x", padx=24, pady=14)
         ctk.CTkLabel(badge, text=f"{ipk:.2f}",
-            font=("Segoe UI", 36, "bold"), text_color=C["biru"]).pack(side="left", padx=20, pady=14)
+            font=("Segoe UI", 36, "bold"), text_color=C["pink"]).pack(side="left", padx=20, pady=14)
         info = ctk.CTkFrame(badge, fg_color="transparent")
         info.pack(side="left", pady=14)
         ctk.CTkLabel(info, text=pred, font=("Segoe UI", 13, "bold"),
-            text_color=C["biru"]).pack(anchor="w")
+            text_color=C["pink"]).pack(anchor="w")
         ctk.CTkLabel(info, text=f"{db.total_sks(mhs)} SKS  |  Semester terisi: {db.semester_terisi(mhs)}",
             font=F_KECIL, text_color=C["teks_sub"]).pack(anchor="w")
 
@@ -978,7 +978,7 @@ class HalamanMahasiswa(HalamanBase):
             smt_hdr = ctk.CTkFrame(scroll, fg_color=C["abu_card"], corner_radius=8)
             smt_hdr.pack(fill="x", pady=(8, 2))
             ctk.CTkLabel(smt_hdr, text=f"Semester {smt_key}",
-                font=("Segoe UI", 11, "bold"), text_color=C["biru"]).pack(side="left", padx=14, pady=8)
+                font=("Segoe UI", 11, "bold"), text_color=C["pink"]).pack(side="left", padx=14, pady=8)
             ctk.CTkLabel(smt_hdr, text=f"IPS: {ips:.2f}",
                 font=("Segoe UI", 11, "bold"), text_color=C["hijau"]).pack(side="right", padx=14)
 
@@ -991,7 +991,7 @@ class HalamanMahasiswa(HalamanBase):
                 ctk.CTkLabel(row, text=f"SKS {mk['sks']}",
                     font=F_KECIL, text_color=C["teks_sub"]).pack(side="right", padx=8)
                 ctk.CTkLabel(row, text=f"{mk['nilai']:.0f}  /  {mk['grade']}",
-                    font=("Segoe UI", 10, "bold"), text_color=C["biru"]).pack(side="right", padx=10)
+                    font=("Segoe UI", 10, "bold"), text_color=C["pink"]).pack(side="right", padx=10)
 
 
 # ============================================================
@@ -1131,7 +1131,7 @@ class HalamanNilai(HalamanBase):
                 e.insert(0, str(int(existing[i]["nilai"])))
 
             grade_lbl = ctk.CTkLabel(row, text="", width=36,
-                font=("Segoe UI", 10, "bold"), text_color=C["biru"])
+                font=("Segoe UI", 10, "bold"), text_color=C["pink"])
             grade_lbl.pack(side="right")
 
             def update_grade(event, el=e, gl=grade_lbl):
@@ -1139,7 +1139,7 @@ class HalamanNilai(HalamanBase):
                     g, _ = db.nilai_ke_grade(float(el.get()))
                     colors = {
                         "A": C["hijau"], "A-": C["hijau"],
-                        "B+": "#16A34A", "B": C["biru"], "B-": C["biru"],
+                        "B+": "#D48FA3", "B": C["pink"], "B-": C["pink"],
                         "C+": C["kuning"], "C": C["kuning"],
                         "D": C["merah"], "E": C["merah"],
                     }
@@ -1362,14 +1362,14 @@ class HalamanStatistik(HalamanBase):
         # --- 1. Bar chart distribusi IPK ---
         colors_ipk = [
             C["merah"], C["kuning"], "#F59E0B",
-            C["biru"], C["hijau"], "#059669"
+            C["pink"], C["hijau"], "#A37F8C"
         ]
         Chart.bar(self._canvas_ipk, data["rentang"],
                   colors=colors_ipk, title="Jumlah mahasiswa per rentang IPK")
 
         # --- 2. Pie chart predikat ---
         pred_data = [(k, v) for k, v in data["pred_dist"].items() if v > 0]
-        pred_colors = [C["ungu"], C["hijau"], C["biru"], C["kuning"], C["merah"]]
+        pred_colors = [C["ungu"], C["hijau"], C["pink"], C["kuning"], C["merah"]]
         Chart.pie(self._canvas_pred, pred_data,
                   colors=pred_colors, title="Sebaran predikat mahasiswa")
 
@@ -1379,7 +1379,7 @@ class HalamanStatistik(HalamanBase):
         smt_labels = [f"Smt {s}" for s in smts]
         if len(ips_vals) >= 2:
             Chart.line(self._canvas_ips,
-                       datasets=[("Rata-rata IPS", C["biru"], ips_vals)],
+                       datasets=[("Rata-rata IPS", C["pink"], ips_vals)],
                        labels=smt_labels,
                        title="Tren rata-rata IPS per semester")
         else:
@@ -1397,8 +1397,8 @@ class HalamanStatistik(HalamanBase):
         grade_data = [(g, data["grade_dist"].get(g, 0)) for g in grade_order
                       if data["grade_dist"].get(g, 0) > 0]
         grade_colors = [
-            "#059669", "#16A34A", "#22C55E", "#4ADE80", "#86EFAC",
-            "#F59E0B", "#D97706", "#EA580C", "#DC2626"
+            "#A37F8C", "#D48FA3", "#22C55E", "#4ADE80", "#86EFAC",
+            "#F59E0B", "#E8C4A3", "#EA580C", "#E88FA3"
         ]
         Chart.column(self._canvas_grade, grade_data,
                      colors=grade_colors[:len(grade_data)],
@@ -1410,8 +1410,8 @@ class HalamanStatistik(HalamanBase):
 
         ipk_list = data["ipk_list"]
         stats = [
-            ("Mahasiswa dengan nilai",    str(len(ipk_list)),                    C["biru"]),
-            ("Rata-rata IPK",             f"{sum(ipk_list)/len(ipk_list):.2f}" if ipk_list else "0.00", C["biru"]),
+            ("Mahasiswa dengan nilai",    str(len(ipk_list)),                    C["pink"]),
+            ("Rata-rata IPK",             f"{sum(ipk_list)/len(ipk_list):.2f}" if ipk_list else "0.00", C["pink"]),
             ("IPK tertinggi",             f"{max(ipk_list):.2f}" if ipk_list else "0.00", C["hijau"]),
             ("IPK terendah",              f"{min(ipk_list):.2f}" if ipk_list else "0.00", C["merah"]),
             ("Total mahasiswa terdaftar", str(data["total"]),                    C["teks"]),
@@ -1462,7 +1462,7 @@ class HalamanRiwayat(HalamanBase):
 
         self._tree.tag_configure("TAMBAH", foreground=C["hijau"])
         self._tree.tag_configure("HAPUS",  foreground=C["merah"])
-        self._tree.tag_configure("NILAI",  foreground=C["biru"])
+        self._tree.tag_configure("NILAI",  foreground=C["pink"])
         self._tree.tag_configure("EDIT",   foreground=C["kuning"])
 
         vsb = ttk.Scrollbar(card, orient="vertical", command=self._tree.yview)
@@ -1493,50 +1493,55 @@ class HalamanLogin(ctk.CTkFrame):
         self._build()
 
     def _build(self):
-        kiri = ctk.CTkFrame(self, fg_color=C["biru_gelap"], corner_radius=0)
-        kiri.place(relx=0, rely=0, relwidth=0.45, relheight=1)
+        # Card login di tengah dengan layout baru yang lebih aesthetic
+        card = ctk.CTkFrame(self, fg_color=C["putih"], corner_radius=20, 
+                            border_width=2, border_color=C["pink"])
+        card.place(relx=0.5, rely=0.5, anchor="center", width=400, height=420)
 
-        ctk.CTkLabel(kiri, text="ARION",
-            font=("Segoe UI", 42, "bold"), text_color="#FFFFFF"
-        ).place(relx=0.5, rely=0.38, anchor="center")
+        # Header dengan logo/text di atas
+        header_frame = ctk.CTkFrame(card, fg_color=C["pink_muda"], corner_radius=15)
+        header_frame.place(relx=0.5, rely=0.18, anchor="center", width=340, height=100)
+        
+        ctk.CTkLabel(header_frame, text="ARION",
+            font=("Segoe UI", 32, "bold"), text_color=C["pink_gelap"]
+        ).place(relx=0.5, rely=0.35, anchor="center")
 
-        ctk.CTkLabel(kiri,
-            text="Automation Robotics Information Online Network\nPendidikan Teknik Otomasi Industri dan Robotika",
-            font=("Segoe UI", 13), text_color="#93C5FD",
+        ctk.CTkLabel(header_frame,
+            text="Automation Robotics Information Online Network",
+            font=("Segoe UI", 9), text_color=C["teks_sub"],
             justify="center"
-        ).place(relx=0.5, rely=0.52, anchor="center")
+        ).place(relx=0.5, rely=0.7, anchor="center")
 
-        kanan = ctk.CTkFrame(self, fg_color=C["putih"], corner_radius=0)
-        kanan.place(relx=0.45, rely=0, relwidth=0.55, relheight=1)
+        # Form login di bawah header
+        form_frame = ctk.CTkFrame(card, fg_color="transparent")
+        form_frame.place(relx=0.5, rely=0.65, anchor="center", width=340, height=200)
 
-        card = ctk.CTkFrame(kanan, fg_color="transparent", width=360)
-        card.place(relx=0.5, rely=0.5, anchor="center")
-
-        ctk.CTkLabel(card, text="Masuk ke Sistem",
-            font=("Segoe UI", 24, "bold"), text_color=C["teks"]
+        ctk.CTkLabel(form_frame, text="Masuk ke Sistem",
+            font=("Segoe UI", 20, "bold"), text_color=C["teks"]
         ).pack(anchor="w", pady=(0, 4))
-        ctk.CTkLabel(card, text="Gunakan akun admin untuk melanjutkan.",
+        
+        ctk.CTkLabel(form_frame, text="Gunakan akun admin untuk melanjutkan.",
             font=F_KECIL, text_color=C["teks_sub"]
-        ).pack(anchor="w", pady=(0, 28))
+        ).pack(anchor="w", pady=(0, 20))
 
-        ctk.CTkLabel(card, text="Username", font=F_KECIL,
+        ctk.CTkLabel(form_frame, text="Username", font=F_KECIL,
             text_color=C["teks_sub"]).pack(anchor="w")
-        self._e_user = _entry(card, placeholder="Username", width=360)
+        self._e_user = _entry(form_frame, placeholder="Username", width=340)
         self._e_user.pack(pady=(4, 12))
 
-        ctk.CTkLabel(card, text="Password", font=F_KECIL,
+        ctk.CTkLabel(form_frame, text="Password", font=F_KECIL,
             text_color=C["teks_sub"]).pack(anchor="w")
-        self._e_pass = _entry(card, placeholder="Password", show="*", width=360)
-        self._e_pass.pack(pady=(4, 24))
+        self._e_pass = _entry(form_frame, placeholder="Password", show="*", width=340)
+        self._e_pass.pack(pady=(4, 16))
 
         _bind_enter_chain([self._e_user, self._e_pass])
         self._e_pass.bind("<Return>", lambda e: self._login())
 
-        _btn(card, "Masuk", self._login, width=360, height=44).pack()
+        _btn(form_frame, "Masuk", self._login, color=C["pink"], width=340, height=42).pack()
 
-        self._lbl_err = ctk.CTkLabel(card, text="",
+        self._lbl_err = ctk.CTkLabel(form_frame, text="",
             font=F_KECIL, text_color=C["merah"])
-        self._lbl_err.pack(pady=(10, 0))
+        self._lbl_err.pack(pady=(8, 0))
 
         self._e_user.focus_set()
 
